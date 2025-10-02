@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="az">
+
+<head>
+    <meta charset="utf-8">
+    <title>Pizzalar</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f8f8;
+            padding: 20px;
+        }
+
+        #app {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .card h3 {
+            font-size: 16px;
+            margin-bottom: 6px;
+            color: #333;
+        }
+
+        .card p {
+            margin: 4px 0;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .price {
+            font-weight: bold;
+            color: red !important;
+            font-size: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Pizzalar</h1>
+    <div id="app"></div>
+
+    <script>
+        const pizzas = [
+            {
+                "id": "thin-crust-pizza-choose-your-own-4-pack",
+                "img": "https://goldbelly.imgix.net/uploads/showcase_media_asset/image/118791/thin-crust-pizza-choose-your-own-4-pack.c9d8f813e752cb2a77b93e02752c5daf.jpg?ixlib=react-9.0.2&auto=format&ar=1%3A1",
+                "name": "Bill's Pizza & Pub",
+                "dsc": "Thin Crust Pizza - Choose Your Own 4 Pack",
+                "price": 119,
+                "rate": 4,
+                "country": "Chicago, IL"
+            },
+            {
+                "id": "23699-choose-your-own-thin-crust-pizza-4-pack",
+                "img": "https://goldbelly.imgix.net/uploads/showcase_media_asset/image/89781/choose-your-own-thin-crust-pizza-4-pack.b928a2008eab50c65dc87e59b5952190.jpg?ixlib=react-9.0.2&auto=format&ar=1%3A1",
+                "name": "Bartolini’s",
+                "dsc": "Choose Your Own Thin Crust Pizza - 4 Pack",
+                "price": 139
+            },
+            {
+                "id": "choose-your-own-new-haven-style-pizza-6-pack",
+                "img": "https://goldbelly.imgix.net/uploads/showcase_media_asset/image/131840/choose-your-own-new-haven-style-pizza-6-pack.ab82828afc6172cdd4017556c15e36dd.jpg?ixlib=react-9.0.2&auto=format&ar=1%3A1",
+                "name": "Zuppardi's Apizza",
+                "dsc": "New Haven-Style Pizza - 6 Pack",
+                "price": 79
+            },
+            {
+                "id": "new-haven-style-mozzarella-pizza-6-pack",
+                "img": "https://goldbelly.imgix.net/uploads/showcase_media_asset/image/132144/new-haven-style-mozzarella-pizza-6-pack.8e8a38db57935f5cb6afa4202b966135.jpg?ixlib=react-9.0.2&auto=format&ar=1%3A1",
+                "name": "Zuppardi's Apizza",
+                "dsc": "New Haven-Style Mozzarella Pizza - 6 Pack",
+                "price": 78,
+                "rate": 5,
+                "country": "West Haven, CT"
+            },
+            {
+                "id": "choose-your-own-3-pizzas",
+                "img": "https://goldbelly.imgix.net/uploads/showcase_media_asset/image/133289/choose-your-own-3-pizzas.a6de480878c0b3b9f4d240bacbb665e7.jpg?ixlib=react-9.0.2&auto=format&ar=1%3A1",
+                "name": "Heggies Pizza",
+                "dsc": "Choose Your Own - 3 Pizzas",
+                "price": 79,
+                "rate": 4,
+                "country": "Milaca, MN"
+            },
+            {
+                "id": "brooklyn-pizza-best-seller-5-pack",
+                "img": "https://goldbelly.imgix.net/uploads/showcase_media_asset/image/131936/brooklyn-pizza-best-seller-5-pack.8434f2ef7ad80ef2c5bef19f1ecb94ba.jpg?ixlib=react-9.0.2&auto=format&ar=1%3A1",
+                "name": "Paesan’s Pizza",
+                "dsc": "Brooklyn Pizza Best Seller - 5 Pack",
+                "price": 69,
+                "rate": 5,
+                "country": "Albany, NY"
+            },
+            {
+                "id": "chicago-style-pizza-buy-3-get-1-free",
+                "img": "https://goldbelly.imgix.net/uploads/showcase_media_asset/image/135044/chicago-style-pizza-choose-your-own-3-pack.c97386b561818a977030178b06fa5bda.jpg?ixlib=react-9.0.2&auto=format&ar=1%3A1",
+                "name": "Sam's Coal Fired Pizza",
+                "dsc": "Chicago Style Pizza - Buy 3 + Get 1 FREE Cheese Pizza",
+                "price": 99,
+                "rate": 5,
+                "country": "Daytona Beach, FL"
+            },
+            {
+                "id": "15952-create-your-own-pizza-3-pack",
+                "img": "https://goldbelly.imgix.net/uploads/showcase_media_asset/image/133262/choose-your-own-pizza-3-pack.7ee3cc9bbc48b97a0f66e073d4071982.jpg?ixlib=react-9.0.2&auto=format&ar=1%3A1",
+                "name": "Detroit Style Pizza Co",
+                "dsc": "Detroit Pizza - Choose Your Own Pizza 3 Pack",
+                "price": 85,
+                "rate": 4,
+                "country": "Detroit, MI"
+            },
+            {
+                "id": "pan-style-deep-dish-pizza-choose-your-own-4-pack",
+                "img": "https://goldbelly.imgix.net/uploads/showcase_media_asset/image/137057/Pequods-CYO-4-Pack-Product.jpg?ixlib=react-9.0.2&auto=format&ar=1%3A1",
+                "name": "Pequod's Pizza",
+                "dsc": "Pan-Style Deep Dish Pizza - Choose Your Own 4 Pack",
+                "price": 119,
+                "rate": 4,
+                "country": "Chicago, IL"
+            },
+            {
+                "id": "buffalo-style-pepperoni-pizza-2-pack",
+                "img": "https://goldbelly.imgix.net/uploads/showcase_media_asset/image/133315/buffalo-style-pepperoni-pizza-2-pack.38d99af16bc34554992bbed53870e533.jpg?ixlib=react-9.0.2&auto=format&ar=1%3A1",
+                "name": "Picasso's Pizza",
+                "dsc": "Buffalo Style Pepperoni Pizza - 2 Pack",
+                "price": 89,
+                "rate": 5,
+                "country": "Buffalo, NY"
+            },
+            {
+                "id": "neapolitan-pizza-choose-your-own-3-Pack",
+                "img": "https://goldbelly.imgix.net/uploads/showcase_media_asset/image/119426/neapolitan-pizza-choose-your-own-3-pack.dada483ad51fe8e1f8b06c68a8f1356f.jpg?ixlib=react-9.0.2&auto=format&ar=1%3A1",
+                "name": "Motorino Pizzeria",
+                "dsc": "Neapolitan Pizza - Choose Your Own 3 Pack",
+                "price": 99,
+                "rate": 4,
+                "country": "New York, NY"
+            },
+            {
+                "id": "16940-brick-oven-pizza-6-pack",
+                "img": "https://goldbelly.imgix.net/uploads/showcase_media_asset/image/71222/wood-fired-pizza-6-pack.1124121a87723161fcd034de9256cd22.png?ixlib=react-9.0.2&auto=format&ar=1%3A1",
+                "name": "Roberta's Pizza",
+                "dsc": "Wood Fired Pizza 6 Pack",
+                "price": 119,
+                "rate": 5,
+                "country": "Brooklyn, NY"
+            }
+        ];
+
+        function renderList(list) {
+            const app = document.getElementById("app");
+            app.innerHTML = "";
+
+            list.forEach(item => {
+                const card = document.createElement("div");
+                card.className = "card";
+
+                const img = document.createElement("img");
+                img.src = item.img;
+
+                const name = document.createElement("h3");
+                name.textContent = item.name;
+
+                const dsc = document.createElement("p");
+                dsc.textContent = item.dsc;
+
+                const price = document.createElement("p");
+                price.textContent = item.price + " AZN";
+                price.className = "price";
+
+                card.appendChild(img);
+                card.appendChild(name);
+                card.appendChild(dsc);
+                card.appendChild(price);
+
+                app.appendChild(card);
+            });
+        }
+       
+        renderList(pizzas);
+    </script>
+</body>
+
+</html>
